@@ -6,3 +6,5 @@ veraci.bot {
 www.veraci.bot {
 	redir https://veraci.bot{uri} permanent
 }
+
+import C:/Git/duadlive/deploy/Caddyfile.duad
