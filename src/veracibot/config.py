@@ -55,7 +55,7 @@ def load_config() -> Config:
         x_access_token=_require("X_ACCESS_TOKEN"),
         x_access_token_secret=_require("X_ACCESS_TOKEN_SECRET"),
         anthropic_api_key=_require("ANTHROPIC_API_KEY"),
-        anthropic_model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5"),
+        anthropic_model=os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
         bot_handle=os.environ.get("BOT_HANDLE", "tribunalbot").lstrip("@"),
         poll_interval_seconds=int(os.environ.get("POLL_INTERVAL_SECONDS", "120")),
         db_path=os.environ.get("DB_PATH", "veracibot.db"),

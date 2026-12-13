@@ -286,6 +286,13 @@ def _extract_json(message) -> dict:
 
 MAX_CLAIMS = 4
 
+# No Sonnet 5.5 o raciocínio (thinking) roda por padrão e consome o mesmo
+# orçamento de max_tokens da resposta; o tokenizador novo também gera ~30% mais
+# tokens. Com os limites antigos (2500/100) a resposta podia ser cortada antes
+# do JSON, então há folga para o raciocínio.
+MAX_TOKENS_VEREDITO = 8000
+MAX_TOKENS_CURTO = 1500
+
 
 def _normalize_fact(verdict: dict) -> dict:
     """Garante `afirmacoes` normalizada (máx 4, vereditos binários+indeterminado)
@@ -361,7 +368,7 @@ class Judge:
         content.append({"type": "text", "text": text})
         message = self.client.messages.create(
             model=self.cfg.anthropic_model,
-            max_tokens=2500,
+            max_tokens=MAX_TOKENS_VEREDITO,
             system=SYSTEM_PROMPT.format(bot_handle=self.cfg.bot_handle),
             messages=[{"role": "user", "content": content}],
             **kwargs,
@@ -381,7 +388,7 @@ class Judge:
         """A parte perdedora respondeu na thread: isso é um pedido de recurso?"""
         message = self.client.messages.create(
             model=self.cfg.anthropic_model,
-            max_tokens=100,
+            max_tokens=MAX_TOKENS_CURTO,
             messages=[
                 {
                     "role": "user",
@@ -404,7 +411,7 @@ class Judge:
         """O vencedor respondeu numa composição pendente: isso confirma o cumprimento?"""
         message = self.client.messages.create(
             model=self.cfg.anthropic_model,
-            max_tokens=100,
+            max_tokens=MAX_TOKENS_CURTO,
             messages=[
                 {
                     "role": "user",
